@@ -53,6 +53,25 @@
     .issue-panel{margin-top:16px}.issue-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}.filters{display:flex;gap:6px;flex-wrap:wrap}.filter{background:#0d1625;border:1px solid #2c3b53;color:var(--muted);padding:7px 10px;border-radius:8px;font-size:11px;cursor:pointer}.filter.active{color:#fff;border-color:#6887b4;background:#1b2b43}
     .issue-list{display:grid;gap:9px}.issue{border:1px solid #29374e;border-radius:12px;background:#0d1625;overflow:hidden}.issue summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:14px}.issue summary::-webkit-details-marker{display:none}.issue summary:after{content:"＋";margin-left:auto;color:var(--muted);font-size:17px}.issue[open] summary:after{content:"−"}.sev{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:5px 7px;border-radius:6px;white-space:nowrap}.sev.fail{color:#ff9baa;background:#4a2330}.sev.manual{color:#ffd18d;background:#46351f}.sev.pass{color:#8ce7b6;background:#1c3d32}
     .issue-title{font-weight:600;font-size:13px;line-height:1.4}.issue-id{font-size:11px;color:#8292ab;margin-left:auto;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.issue-body{padding:0 15px 16px 47px;color:#b8c5d9;font-size:13px;line-height:1.65;overflow-wrap:anywhere}.issue-body a{color:var(--cyan)}.issue-body code{background:#1b2940;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}.issue-body ul{padding-left:18px}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+
+    .keyboard-panel{margin-top:16px;background:linear-gradient(145deg,#141f31,#101827);border:1px solid var(--line);border-radius:16px;padding:21px}
+    .screenreader-panel{margin-top:16px;background:linear-gradient(145deg,#141f31,#101827);border:1px solid var(--line);border-radius:16px;padding:21px}
+    .screenreader-panel h3{font:600 17px "Space Grotesk";margin:0 0 6px}.screenreader-panel p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+    .sr-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+    .sr-check{display:flex;gap:10px;align-items:flex-start;background:#0d1625;border:1px solid #29374e;border-radius:10px;padding:12px;color:#dce7f8;font-size:12px;line-height:1.5}
+    .sr-check input{margin-top:2px;accent-color:var(--cyan);width:16px;height:16px;flex:0 0 auto}
+    .sr-progress{font-size:12px;color:var(--cyan);font-weight:700;margin-top:12px}
+    @media(max-width:700px){.sr-checks{grid-template-columns:1fr}}
+    .keyboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+    .keyboard-head h3{font:600 17px "Space Grotesk";margin:0 0 6px}.keyboard-head p,.keyboard-note{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+    .keyboard-actions{display:flex;gap:8px;flex-wrap:wrap}.preview-frame{width:100%;height:520px;border:1px solid #34445f;border-radius:12px;background:#fff}
+    .keyboard-note{margin:12px 0;padding:12px 14px;border:1px solid #57462d;background:#2c2418;border-radius:10px;color:#e8d2a9}
+    .keyboard-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+    .keyboard-check{display:flex;gap:10px;align-items:flex-start;background:#0d1625;border:1px solid #29374e;border-radius:10px;padding:12px;color:#dce7f8;font-size:12px;line-height:1.5}
+    .keyboard-check input{margin-top:2px;accent-color:var(--cyan);width:16px;height:16px;flex:0 0 auto}
+    .keyboard-progress{font-size:12px;color:var(--cyan);font-weight:700;margin-top:12px}
+    @media(max-width:700px){.keyboard-checks{grid-template-columns:1fr}.preview-frame{height:420px}}
+    @media print{.keyboard-panel{display:none!important}}
     .notice{margin-top:16px;padding:15px 17px;border:1px solid #57462d;background:#2c2418;border-radius:12px;color:#e8d2a9;font-size:12px;line-height:1.6}
     .footnote{margin-top:17px;color:#8493aa;font-size:11px;line-height:1.65}.footer{border-top:1px solid #1e2a3e;margin-top:70px;padding-top:22px;display:flex;justify-content:space-between;gap:15px;color:#7888a1;font-size:12px;flex-wrap:wrap}
     @media(max-width:700px){.shell{padding:20px 15px 45px}.top{margin-bottom:48px}.top-note{display:none}h1{letter-spacing:-1.6px}.url-row{flex-direction:column}.scan-btn{padding:15px}.overview{grid-template-columns:1fr}.score-card{padding:24px}.stat-grid{grid-template-columns:repeat(3,1fr)}.stat{padding:13px 9px}.stat strong{font-size:23px}.issue-body{padding-left:15px}.issue-id{display:none}}
@@ -144,6 +163,54 @@
       </div>
       <div id="issueList" class="issue-list"></div>
     </div>
+
+
+    <section class="keyboard-panel" aria-labelledby="keyboardTitle">
+      <div class="keyboard-head">
+        <div>
+          <h3 id="keyboardTitle">Interactive keyboard navigation tester</h3>
+          <p>Use the preview to manually test the scanned page with your keyboard.</p>
+        </div>
+        <div class="keyboard-actions">
+          <button id="openPreview" class="secondary" type="button">Open page in new tab ↗</button>
+          <button id="reloadPreview" class="secondary" type="button">Reload preview ↻</button>
+        </div>
+      </div>
+      <iframe id="keyboardPreview" class="preview-frame" title="Scanned website keyboard testing preview" loading="lazy"></iframe>
+      <div class="keyboard-note"><strong>How to test:</strong> Click inside the website preview, then press Tab repeatedly. Use Shift + Tab to move backwards. The outline you see belongs to the scanned website. For security, this tool cannot inspect focus events or element details inside another domain's iframe. If the site blocks embedding, open it in a new tab and run the same checks there.</div>
+      <div class="keyboard-checks" id="keyboardChecks">
+        <label class="keyboard-check"><input type="checkbox" value="reachable"> I can reach all links, buttons and form controls using Tab.</label>
+        <label class="keyboard-check"><input type="checkbox" value="visible"> Every focused element has a clearly visible focus indicator.</label>
+        <label class="keyboard-check"><input type="checkbox" value="order"> Focus moves in a logical order that follows the page.</label>
+        <label class="keyboard-check"><input type="checkbox" value="reverse"> Shift + Tab moves backwards through the same controls.</label>
+        <label class="keyboard-check"><input type="checkbox" value="activation"> Buttons and controls work with Enter or Space where expected.</label>
+        <label class="keyboard-check"><input type="checkbox" value="escape"> Escape closes dialogs or menus where that behaviour is expected.</label>
+        <label class="keyboard-check"><input type="checkbox" value="trap"> Keyboard focus does not get stuck in an unintended trap.</label>
+        <label class="keyboard-check"><input type="checkbox" value="skip"> A skip link or another efficient way to bypass repeated navigation is available.</label>
+      </div>
+      <div id="keyboardProgress" class="keyboard-progress" role="status" aria-live="polite">0 of 8 checks manually confirmed. These are self-checks, not automatic passes.</div>
+    </section>
+
+    <section class="screenreader-panel" aria-labelledby="screenReaderTitle">
+      <div class="keyboard-head">
+        <div>
+          <h3 id="screenReaderTitle">Screen reader accessibility report</h3>
+          <p>Manually verify how the page is announced by a screen reader such as NVDA, JAWS or VoiceOver. Tick a check only after testing it.</p>
+        </div>
+      </div>
+      <div class="keyboard-note"><strong>Suggested test:</strong> Use NVDA with Firefox/Chrome on Windows, or VoiceOver on Apple devices. Navigate by headings, landmarks, links and form controls; listen for useful names, roles, states and error messages. These checks are manual and are not detected automatically by this browser-based scan.</div>
+      <div class="sr-checks" id="screenReaderChecks">
+        <label class="sr-check"><input type="checkbox" value="names"> Links, buttons and controls have clear accessible names.</label>
+        <label class="sr-check"><input type="checkbox" value="images"> Informative images have meaningful alternative text; decorative images are ignored.</label>
+        <label class="sr-check"><input type="checkbox" value="headings"> Headings are announced in a meaningful hierarchy.</label>
+        <label class="sr-check"><input type="checkbox" value="landmarks"> Main content, navigation and other landmarks are identifiable.</label>
+        <label class="sr-check"><input type="checkbox" value="forms"> Form fields have announced labels, instructions and required states.</label>
+        <label class="sr-check"><input type="checkbox" value="errors"> Validation errors are announced and associated with the relevant fields.</label>
+        <label class="sr-check"><input type="checkbox" value="dynamic"> Important dynamic updates are announced when they occur.</label>
+        <label class="sr-check"><input type="checkbox" value="language"> The page language and any language changes are identified correctly.</label>
+      </div>
+      <div id="screenReaderProgress" class="sr-progress" role="status" aria-live="polite">0 of 8 checks manually verified · 8 not yet tested.</div>
+    </section>
 
     <div class="notice"><strong>Important:</strong> Lighthouse is an automated test, not a WCAG certification. A score of 100 does not prove that a website conforms to WCAG. Manual keyboard, screen-reader, zoom/reflow, content and human review are still required.</div>
     <p class="footnote">This tool currently audits one publicly accessible page per scan. It does not crawl an entire domain or test authenticated checkout flows. AAA Accessibility Reader is an independent project and is not affiliated with Google.</p>
@@ -247,7 +314,8 @@
       lighthouseVersion: lighthouse.lighthouseVersion || null,
       fetchTime: lighthouse.fetchTime || null,
       summary: {passed: groups.passed.length, failed: groups.failed.length, manual: groups.manual.length},
-      audits: {failed: groups.failed, manual: groups.manual, passed: groups.passed}
+      audits: {failed: groups.failed, manual: groups.manual, passed: groups.passed},
+      screenReaderChecks: getScreenReaderCheckResults()
     };
 
     $("scoreNumber").textContent = score;
@@ -268,6 +336,7 @@
     ];
     $("issueList").innerHTML = entries.length ? entries.map(x => renderIssue(x.audit,x.type)).join("") : '<div class="empty">No audit details were returned.</div>';
     setFilter("all");
+    setupKeyboardTester(requestedUrl);
     $("results").style.display = "block";
     $("results").scrollIntoView({behavior:"smooth",block:"start"});
   }
@@ -279,6 +348,38 @@
     });
   }
   document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => setFilter(button.dataset.filter)));
+
+
+  function setupKeyboardTester(url) {
+    const frame = $("keyboardPreview");
+    frame.src = url;
+    $("openPreview").onclick = () => window.open(url, "_blank", "noopener,noreferrer");
+    $("reloadPreview").onclick = () => { try { frame.contentWindow.location.reload(); } catch { frame.src = url; } };
+    updateKeyboardProgress();
+  }
+
+  function updateKeyboardProgress() {
+    const checks = [...document.querySelectorAll("#keyboardChecks input[type=checkbox]")];
+    const done = checks.filter(check => check.checked).length;
+    $("keyboardProgress").textContent = `${done} of ${checks.length} checks manually confirmed. These are self-checks, not automatic passes.`;
+  }
+  document.querySelectorAll("#keyboardChecks input[type=checkbox]").forEach(check => check.addEventListener("change", updateKeyboardProgress));
+
+  function getScreenReaderCheckResults() {
+    return [...document.querySelectorAll("#screenReaderChecks input[type=checkbox]")].map(check => ({
+      id: check.value,
+      check: check.closest("label").textContent.trim(),
+      status: check.checked ? "Manually verified" : "Not tested"
+    }));
+  }
+
+  function updateScreenReaderProgress() {
+    const checks = getScreenReaderCheckResults();
+    const verified = checks.filter(check => check.status === "Manually verified").length;
+    $("screenReaderProgress").textContent = `${verified} of ${checks.length} checks manually verified · ${checks.length - verified} not yet tested.`;
+    if (currentReport) currentReport.screenReaderChecks = checks;
+  }
+  document.querySelectorAll("#screenReaderChecks input[type=checkbox]").forEach(check => check.addEventListener("change", updateScreenReaderProgress));
 
   async function scan() {
     hideError();
@@ -334,6 +435,7 @@
   $("pdf").addEventListener("click", () => window.print());
   $("json").addEventListener("click", () => {
     if (!currentReport) return;
+    currentReport.screenReaderChecks = getScreenReaderCheckResults();
     const host = new URL(currentReport.url).hostname;
     downloadFile(`accessibility-report-${host}-${currentReport.strategy}.json`, JSON.stringify(currentReport,null,2), "application/json");
   });
@@ -343,6 +445,8 @@
     for (const [status,audits] of Object.entries(currentReport.audits)) {
       audits.forEach(a => rows.push([status,a.id,a.title,a.description,a.displayValue,a.helpUrl]));
     }
+    rows.push([], ["Screen reader manual checks", "Check ID", "Check", "Result"]);
+    getScreenReaderCheckResults().forEach(check => rows.push(["Screen reader", check.id, check.check, check.status]));
     const csv = rows.map(row => row.map(value => `"${String(value ?? "").replace(/"/g,'""')}"`).join(",")).join("\r\n");
     const host = new URL(currentReport.url).hostname;
     downloadFile(`accessibility-report-${host}-${currentReport.strategy}.csv`,"\uFEFF"+csv,"text/csv;charset=utf-8");
