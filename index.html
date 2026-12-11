@@ -13,7 +13,7 @@
     :root{color-scheme:dark;--bg:#090d18;--panel:#111a2a;--panel2:#172238;--line:#293852;--muted:#91a0b8;--text:#edf3ff;--cyan:#66e3d1;--blue:#8ba8ff;--red:#ff7185;--amber:#f5bd67;--green:#68dba1}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b3150 0,transparent 42%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
     button,input{font:inherit}.shell{max-width:1180px;margin:auto;padding:28px 24px 70px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:68px}
-    .brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:700;letter-spacing:-.4px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#62e5d1,#6e8eff);display:grid;place-items:center;color:#07131c;font-size:22px;font-weight:700}
+    .brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:700;letter-spacing:-.4px}.logo{text-decoration: none;color: inherit;cursor: pointer;width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#62e5d1,#6e8eff);display:grid;place-items:center;color:#07131c;font-size:22px;font-weight:700}
     .top-note{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:99px;letter-spacing:.7px}
     .hero{text-align:center;max-width:800px;margin:0 auto 42px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
     h1{font:600 clamp(38px,6vw,64px)/1.06 "Space Grotesk";letter-spacing:-2.8px;margin:18px 0}.gradient{background:linear-gradient(90deg,#f3f7ff,#8ca9ff 52%,#68e4d1);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -43,7 +43,10 @@
 <body>
 <main class="shell">
   <header class="top">
-    <div class="brand"><div class="logo" aria-hidden="true">A</div><span>Kumar AAA Accessibility Reader</span></div>
+    <div class="brand">
+       <a href="https://github.com/mekkumar" target="_blank" rel="noopener noreferrer" class="logo" aria-label="Visit my GitHub profile">A</a>
+       <span>Kumar AAA Accessibility Reader</span>
+    </div>
     <div class="top-note">FREE · OPEN SOURCE · WEBSITE AUDIT</div>
   </header>
 
