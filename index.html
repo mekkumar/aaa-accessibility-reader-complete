@@ -270,6 +270,7 @@
     const timeout = setTimeout(() => controller.abort(), 180000);
     try {
       const params = new URLSearchParams({url, category:"accessibility", strategy, locale:"en"});
+      params.set("key", "AIzaSyA0iillfPzJd9TEPQHGmkbE-mqGQaX2kvQ");
       const response = await fetch(`${API}?${params.toString()}`, {method:"GET", signal:controller.signal});
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
